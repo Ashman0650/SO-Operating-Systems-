@@ -34,11 +34,12 @@ do
     echo
 
     read -p "Enter your choice: " choice
+    
     if ! validate_menu "$choice"
-then
-    echo "Error: Invalid menu selection."
-    read -p "Press Enter to continue"
-    co
+    then
+        echo "Error: Invalid menu selection."
+        read -p "Press Enter to continue"
+        continue
 fi
 
     case $choice in
