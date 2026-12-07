@@ -1,8 +1,7 @@
-#Data Saving
 
 #!/bin/bash
 
-# Feature 6 - Saving and Viewing Student Records
+# Saving and Viewing Student Records
 
 # File used to store student records
 records_file="$(dirname "${BASH_SOURCE[0]}")/grades.txt"
@@ -12,34 +11,36 @@ save_record()
 {
     echo "===== Save Student Record ====="
 
-    while true
-    do
-        read -r -p "Enter student name: " name || return 1
-
-        if [[ -n "$name" ]]
-        then
-            break
-        else
-            echo "Error: Name cannot be empty."
-        fi
-    done
-
-    read_grade || return 1
+    # Check whether valid student information exists
+    if ! validate_name "$studentName" ||
+       ! validate_id "$studentID" ||
+       ! validate_grade "$currentGrade"
+    then
+        echo "Error: Please enter student information first."
+        return 1
+    fi
 
     # Determine pass or fail status
-    if awk -v n="$grade" 'BEGIN {exit !(n >= 50)}'
+    if awk -v n="$currentGrade" 'BEGIN {exit !(n >= 50)}'
     then
         status="Pass"
     else
         status="Fail"
     fi
 
+    # Display the information being saved
+    echo "Student Name: $studentName"
+    echo "Student ID: $studentID"
+    echo "Current Grade: $currentGrade%"
+    echo "Status: $status"
+
     # Save information into the text file
-    if echo "Name: $name | Grade: $grade% | Status: $status" >> "$records_file"
+    if echo "Name: $studentName | ID: $studentID | Grade: $currentGrade% | Status: $status" >> "$records_file"
     then
         echo "Student record saved successfully."
     else
         echo "Error: Unable to save student record."
+        return 1
     fi
 }
 
