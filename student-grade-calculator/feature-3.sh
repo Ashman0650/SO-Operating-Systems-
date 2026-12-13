@@ -1,23 +1,22 @@
 #!/bin/bash
 
-echo "Grade and Weight Validation"
+# Grade and Weight Validation
 
+# Ask for a valid assessment grade and weight
+read_assessment()
+{
+    read_grade || return 1
+    read_weight || return 1
+}
 
-echo "Enter student grade (0-100):"
-read grade 
-
-if [[ "$grade" -ge 0 ]] && [ "$grade" -le 100 ]; then 
-   echo "Grade is valid"
-else 
-   echo "Invalid grade. Enter a grade 0 and 100." 
-fi
-
-echo "Enter assignment weight"
-read weight
-
-
-if [ "$weight" -ge 0 ] && ["$weight" -le 100]; then
-   echo "Weight is valid"
-else 
-   echo "Invalid weight. Enter a weight become 0 and 100"
-fi
+# Check if the total assessment weight equals to 100
+validate_total_weight()
+{
+    if awk -v w="$1" 'BEGIN {exit !(w == 100)}'
+    then
+        return 0
+    else
+        echo "Error: Total assessment weight must equal 100%."
+        return 1
+    fi
+}

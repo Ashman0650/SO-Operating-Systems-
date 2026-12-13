@@ -1,32 +1,46 @@
-<<<<<<< HEAD
-# project Title
+# SO-Operating-Systems
 
-A short description of what this project does and who it's for 
+## Student Grade Calculator
+
+The Student Grade Calculator is a shell scripting project that allows users to enter student information, calculate grades check pass/fail status, and save student records.
+
+The program uses a menu-driven interface in the Linux terminal and demonstrates shell scripting concepts such as variables functions, loops, conditional statements, input validation, and file handling.
 
 ## Installation
 
-steps to install and run the project
+--Open the terminal and navigate to the project directory
+--Run the program using:
+```bash
+bash grade-calculator.sh
+```
 
-## Usage 
+## Usage
 
-Examples of how to use the project 
+The program displays a menu with seven options:
 
-### Authors
+1. Enter Student Information
+2. Calculate Target Grade
+3. Calculate Final Grade
+4. Save Student Record
+5. View Student Records
+6. Clear Student Information
+7. Exit
 
-Your name 
-=======
-# SO-Operating-Systems
+Users can select an option by entering its corresponding number.
+The program validates user input and displays error message when invalid information is entered, e.g., entering latters instead of number for a grade or entering numbers in a name.
 
-# Topic
-Student Grade Calculator Operating Systems Project 
+## Features
 
-The student grade calculator is a shell scripting project that allows users to add student records, calculate grades, check pass/fail status. It uses a menu driven interface in the Linux terminal and stores student information in text files. The project demonstrates shell scripting concepts such as loop, conditional statements, and file handling
+- Student information entry
+- Target grade calculation
+- Grade and weight validation
+- Final grade calculation
+- Error handling and input validation
+- Saving and viewing student records
+- Clearing current student information
 
-# Installations
-Steps to install and run the project
+## Authors
 
-# Usage
-The user will run the Student Grade Calculator through the Linux terminal. A menu will appear displaying the six available features. The user can select an option by entering its corresponding number. They can then input their grades, calculate averages, check pass/fail status, view their highest and lowest grades, or find out what marks they need to achieve their desired final grade. The application will display the results in the terminal and save student records in a text file.
-# authors 
-Ashman khakh, Ahmad Salkini and Bhuvensh Sharma !!!
->>>>>>> teamSO-repo/bhuvnesh
+- Ashman Khakh
+- Ahmad Salkini
+- Bhuvnesh Sharma

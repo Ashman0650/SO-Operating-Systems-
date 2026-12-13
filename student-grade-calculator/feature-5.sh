@@ -121,7 +121,7 @@ read_weight()
 # Validate menu selection
 validate_menu()
 {
-    if [[ "$1" =~ ^[1-8]$ ]]
+    if [[ "$1" =~ ^[1-7]$ ]]
     then
         return 0
     else
