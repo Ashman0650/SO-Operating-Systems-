@@ -1,10 +1,13 @@
 #!/bin/bash
 
-echo "Student Information"
+clear
+
+tput cup 2 25; echo "Student Information"
 
 # echo "Enter student name:"
 # read studentName
 # changed to implent validation for name
+tput cup 4 25
 read_name || return 1
 
 # echo "Enter student ID:"
@@ -19,6 +22,9 @@ read_id || return 1
 read_grade || return 1
 currentGrade=$grade
 
-echo "Student Name: $studentName" 
-echo "Student ID: $studentID"
-echo "Current Grade: $currentGrade%"
+clear
+
+tput cup 2 25; echo "Student Information"
+tput cup 4 25; echo "Student Name: $studentName"
+tput cup 5 25; echo "Student ID: $studentID"
+tput cup 6 25; echo "Current Grade: $currentGrade%"

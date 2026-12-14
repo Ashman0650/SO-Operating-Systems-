@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 #Error Handling and Input Validation
@@ -20,13 +19,16 @@ read_grade()
 {
     while true
     do
+        tput cup 10 25
         read -r -p "Enter grade: " grade || return 1
 
         if validate_grade "$grade"
         then
             return 0
         else
-            echo "Error: Enter a valid grade between 0 and 100."
+            tput cup 11 25; echo "Error: Enter a valid grade between 0 and 100."
+            read -p "Press Enter to try again..."
+            clear
         fi
     done
 }
@@ -48,13 +50,16 @@ read_name()
 {
     while true
     do
+        tput cup 4 25
         read -r -p "Enter name: " studentName || return 1
 
         if validate_name "$studentName"
         then
             return 0
         else
-            echo "Error: Enter a valid name."
+            tput cup 5 25; echo "Error: Enter a valid name."
+            read -p "Press Enter to try again..."
+            clear
         fi
 
     done
@@ -77,13 +82,16 @@ read_id()
 {
     while true
     do
+        tput cup 7 25
         read -r -p "Enter student ID: " studentID || return 1
 
         if validate_id "$studentID"
         then
             return 0
         else
-            echo "Error: Student ID must start with N followed by 8 digits."
+            tput cup 8 25; echo "Error: Student ID must start with N followed by 8 digits."
+            read -p "Press Enter to try again..."
+            clear
         fi
     done
 }
@@ -106,13 +114,16 @@ read_weight()
 {
     while true
     do
+        tput cup 6 25
         read -r -p "Enter assessment weight: " weight || return 1
 
         if validate_weight "$weight"
         then
             return 0
         else
-            echo "Error: Weight must be greater than 0 and at most 100."
+            tput cup 7 25; echo "Error: Weight must be greater than 0 and at most 100."
+            read -p "Press Enter to try again..."
+            clear
         fi
     done
 }

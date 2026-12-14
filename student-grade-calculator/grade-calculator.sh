@@ -4,6 +4,23 @@ source "$(dirname "${BASH_SOURCE[0]}")/feature-5.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/feature-6.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/feature-3.sh"
 
+# Center text
+center() {
+    local text="$1"
+    local cols=$(tput cols)
+    local position=$(( (cols - ${#text}) / 2 ))
+    tput cuf "$position"
+    echo "$text"
+}
+
+# Center input prompts
+center_prompt() {
+    local text="$1"
+    local cols=$(tput cols)
+    local position=$(( (cols - ${#text}) / 2 ))
+    tput cuf "$position"
+}
+
 # Initialize student information
 studentName="Not entered"
 studentID="Not entered"
@@ -12,33 +29,35 @@ currentGrade="Not entered"
 while true
 do
     clear
-    echo "================================"
-    echo "    STUDENT GRADE CALCULATOR"
-    echo "================================"
-    echo "1. Enter Student Information"
-    echo "2. Calculate Target Grade"
-    echo "3. Calculate Final Grade"
-    echo "4. Save Student Record"
-    echo "5. View Student Records"
-    echo "6. Clear Student Information"
-    echo "7. Exit"
+    center "================================"
+    center "STUDENT GRADE CALCULATOR"
+    center "================================"
+    center "1. Enter Student Information"
+    center "2. Calculate Target Grade"
+    center "3. Calculate Final Grade"
+    center "4. Save Student Record"
+    center "5. View Student Records"
+    center "6. Clear Student Information"
+    center "7. Exit"
     echo
 
-    echo "+--------------------------------------+"
-    echo "       CURRENT STUDENT INFORMATION"
-    echo "+--------------------------------------+"
-    echo " Name: $studentName"
-    echo " ID: $studentID"
-    echo " Grade: $currentGrade"
-    echo "+--------------------------------------+"
+    center "+--------------------------------------+"
+    center "CURRENT STUDENT INFORMATION"
+    center "+--------------------------------------+"
+    center "Name: $studentName"
+    center "ID: $studentID"
+    center "Grade: $currentGrade"
+    center "+--------------------------------------+"
     echo
 
+    center_prompt "Enter your choice: "
     read -p "Enter your choice: " choice
 
     # Validate menu selection
     if ! validate_menu "$choice"
     then
-        echo "Error: Invalid menu selection."
+        center "Error: Invalid menu selection."
+        center_prompt "Press Enter to continue"
         read -p "Press Enter to continue"
         continue
     fi
@@ -59,25 +78,26 @@ do
         6)
             if [[ "$studentName" == "Not entered" ]]
             then
-                echo "No student information to clear."
+                center "No student information to clear."
             else
                 studentName="Not entered"
                 studentID="Not entered"
                 currentGrade="Not entered"
 
-                echo "Student information cleared successfully."
+                center "Student information cleared successfully."
             fi
             ;;
 
         7)
-            echo "Exiting program..."
+            center "Exiting program..."
             exit 0
             ;;
 
-        *) echo "Invalid choice. Try again." ;;
+        *) center "Invalid choice. Try again." ;;
 
     esac
 
     echo
+    center_prompt "Press Enter to return to menu..."
     read -p "Press Enter to return to menu..."
 done

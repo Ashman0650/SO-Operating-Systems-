@@ -16,7 +16,7 @@ validate_total_weight()
     then
         return 0
     else
-        echo "Error: Total assessment weight must equal 100%."
+        tput cup 10 25; echo "Error: Total assessment weight must equal 100%."
         return 1
     fi
 }

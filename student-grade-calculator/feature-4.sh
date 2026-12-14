@@ -1,8 +1,13 @@
 #!/bin/bash
 
+clear
+
 # Get assignment grade and weight using Feature 3
+tput cup 4 25
 read_assessment || return 1
 assignmentGrade=$grade
+
+clear
 
 # Check if the current grade is valid
 if [ "$currentGrade" -ge 0 ] && [ "$currentGrade" -le 100 ]; then
@@ -20,21 +25,21 @@ if [ "$currentGrade" -ge 0 ] && [ "$currentGrade" -le 100 ]; then
          finalGrade=$(( (currentGrade * remainWeight + assignmentGrade * weight) / 100))
 
          # Display the calculated final grade
-         echo "Final Grade: $finalGrade%"
+         tput cup 6 25; echo "Final Grade: $finalGrade%"
 
          # Check whether the student passed or failed
          if [ "$finalGrade" -ge 50 ]; then
-            echo "Status: Pass"
+            tput cup 7 25; echo "Status: Pass"
          else
-            echo "Status: Fail"
+            tput cup 7 25; echo "Status: Fail"
          fi
 
       else
-         echo "Invalid assignment weight."
+         tput cup 6 25; echo "Invalid assignment weight."
       fi
    else
-      echo "Invalid assignment grade."
+      tput cup 6 25; echo "Invalid assignment grade."
    fi
 else
-   echo "Invalid current grade."
+   tput cup 6 25; echo "Invalid current grade."
 fi

@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 # Saving and Viewing Student Records
@@ -9,14 +8,16 @@ records_file="$(dirname "${BASH_SOURCE[0]}")/grades.txt"
 # Save student information
 save_record()
 {
-    echo "===== Save Student Record ====="
+    clear
+
+    tput cup 2 25; echo "===== Save Student Record ====="
 
     # Check whether valid student information exists
     if ! validate_name "$studentName" ||
        ! validate_id "$studentID" ||
        ! validate_grade "$currentGrade"
     then
-        echo "Error: Please enter student information first."
+        tput cup 4 25; echo "Error: Please enter student information first."
         return 1
     fi
 
@@ -29,17 +30,17 @@ save_record()
     fi
 
     # Display the information being saved
-    echo "Student Name: $studentName"
-    echo "Student ID: $studentID"
-    echo "Current Grade: $currentGrade%"
-    echo "Status: $status"
+    tput cup 4 25; echo "Student Name: $studentName"
+    tput cup 5 25; echo "Student ID: $studentID"
+    tput cup 6 25; echo "Current Grade: $currentGrade%"
+    tput cup 7 25; echo "Status: $status"
 
     # Save information into the text file
     if echo "Name: $studentName | ID: $studentID | Grade: $currentGrade% | Status: $status" >> "$records_file"
     then
-        echo "Student record saved successfully."
+        tput cup 9 25; echo "Student record saved successfully."
     else
-        echo "Error: Unable to save student record."
+        tput cup 9 25; echo "Error: Unable to save student record."
         return 1
     fi
 }
@@ -47,12 +48,15 @@ save_record()
 # Display saved student records
 view_records()
 {
-    echo "===== Saved Student Records ====="
+    clear
+
+    tput cup 2 25; echo "===== Saved Student Records ====="
 
     if [[ -s "$records_file" ]]
     then
+        tput cup 4 0
         cat "$records_file"
     else
-        echo "No student records found."
+        tput cup 4 25; echo "No student records found."
     fi
 }
